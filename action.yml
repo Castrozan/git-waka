@@ -1,0 +1,36 @@
+name: "Git Waka"
+description: "Waka-style language stats from Git commit history"
+inputs:
+  username:
+    description: "GitHub username"
+    required: true
+  days:
+    description: "Look-back period in days"
+    default: "30"
+  langs:
+    description: "Number of languages to show"
+    default: "8"
+  ignore:
+    description: "Comma-separated languages to ignore"
+    default: ""
+  section:
+    description: "README section name"
+    default: "waka"
+  readme:
+    description: "Path to README file"
+    default: "README.md"
+runs:
+  using: "composite"
+  steps:
+    - name: Run git-waka
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        python3 ${{ github.action_path }}/git_waka.py \
+          --username "${{ inputs.username }}" \
+          --days "${{ inputs.days }}" \
+          --langs "${{ inputs.langs }}" \
+          --ignore "${{ inputs.ignore }}" \
+          --section "${{ inputs.section }}" \
+          --readme "${{ inputs.readme }}"
